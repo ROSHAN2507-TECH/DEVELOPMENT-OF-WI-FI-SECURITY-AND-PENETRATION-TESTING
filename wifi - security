@@ -1,0 +1,114 @@
+# Web Server Cluster Network Simulation (Cisco Packet Tracer)
+
+## Introduction
+
+This project simulates a network topology designed to demonstrate the functionality of a web server cluster and its interaction with multiple client systems. The primary focus is on understanding **load balancing**, **client-server communication**, and **routing between different subnets** using Cisco Packet Tracer.
+
+The network consists of a web server cluster connected to an internal switch, which aggregates traffic and connects to a Cisco 1941 router. This router manages communication between the internal server network and the external client network. The client-side network is connected via another switch, linking to three client PCs (PC0, PC1, and PC2). These clients represent users accessing web-based services hosted on the server cluster.
+
+**Connectivity is tested using ICMP echo requests (ping) from the clients to the servers.** This verifies packet delivery and simulates basic load testing across the clustered servers. The design mimics a real-world enterprise network, where services are distributed across multiple servers to enhance availability, performance, and fault tolerance.
+
+## Project Description
+
+### Early Web Server Models and the Need for Clustering
+
+Initially, web services were hosted on single servers, leading to performance bottlenecks and downtime. Server clustering was introduced to provide redundancy, load distribution, and failover capability.
+
+### Load Balancing Mechanisms
+
+- **Round-Robin DNS:** Distributes traffic cyclically.
+- **Least Connections:** Directs traffic to the server handling the fewest sessions.
+- **Weighted Round Robin:** Assigns more traffic to powerful servers.
+- **IP Hashing:** Maintains session consistency by hashing client IPs.
+
+### Software & Cloud Solutions
+
+- **Software:** HAProxy, Nginx, Apache HTTP Server
+- **Cloud:** AWS ELB, Azure Load Balancer, Google Cloud Load Balancer
+- **Containers:** Kubernetes enables automatic traffic redirection to healthy pods/services.
+
+### Simulation Network Diagram
+
+- **Web servers** connected to internal switch (Switch0): clustered environment
+- **Cisco 1941 router**: central control point
+- **Client PCs** connected to external switch (Switch1)
+- **ICMP echo requests** for connectivity and load distribution testing
+
+## Concepts Involved
+
+1. **Server Clustering:** Multiple servers function as a single system for redundancy and load sharing.
+2. **Load Balancing:** Distributes network/application traffic to avoid overloading servers.
+3. **Client-Server Communication:** Distributed application structure.
+4. **IP Addressing and Subnetting:** Unique IPs for devices; router connects two subnets.
+5. **Switching and LAN Segmentation:** Isolates and manages traffic within LAN segments.
+6. **Routing and NAT:** Cisco 1941 router manages inter-network routing; NAT allows public access.
+7. **ICMP and Connectivity Testing:** Pings verify connectivity and simulate load.
+8. **Fault Tolerance and Redundancy:** Ensures operation through component failures.
+
+## Tools / Hardware / Case Study Approach
+
+### Tools
+
+- **Cisco Packet Tracer:** Network simulation platform for design, configuration, and testing.
+
+### Hardware (Simulated)
+
+| Device           | Model/Role          | Function                                    |
+|------------------|---------------------|---------------------------------------------|
+| Cisco Router     | Cisco 1941          | Central routing device                      |
+| Switch 0         | Cisco 2960-24TT     | Connects/aggregates web servers             |
+| Switch 1         | Cisco 2960-24TT     | Connects client PCs                         |
+| End Devices      | PC0, PC1, PC2       | Simulate clients                            |
+| Servers          | Generic web servers | Host simulated services                     |
+
+### Case Study Elements
+
+- **Web Server Cluster (Server0, Server1, Server2)**
+- **Client PCs (PC0–PC2)**
+- **Cisco Router (1941):** Supports NAT, port forwarding, load balancing (in extended configs)
+
+### Learning Outcomes
+
+- Understand load balancing and redundancy
+- Practice IP addressing, subnetting, and routing
+- Troubleshoot with ping and simulation tools
+
+## Working of the Project
+
+1. **Network Topology Design:** Three web servers (Server0, Server1, Server2) connected to Switch0; three client PCs to Switch1; Cisco 1941 router connects both switches.
+2. **IP Address Configuration:** Assign static IPs (e.g., Server0: 192.168.1.10, Router interfaces: 192.168.1.1/192.168.2.1, PC0–PC2: 192.168.2.10–12).
+3. **Router Configuration:** Configure interfaces and static/dynamic routes.
+4. **Testing Connectivity:** Use ping from client PCs to servers.
+5. **Simulated Load Distribution:** Each client pings a different server.
+6. **Observing Network Behavior:** Use simulation mode to visualize packet flow.
+7. **Extensions:** NAT, HTTP services, ACLs, and dedicated load balancer setup.
+
+## Output
+
+- **Network Topology**
+- **PC Command Prompt**
+- **Web Browser (PC)**
+- **Router Configuration**
+
+*(Screenshots or Packet Tracer files can be added in the repo for demonstration.)*
+
+## Applications
+
+1. **High Availability and Reliability**
+2. **Scalability**
+3. **Performance Optimization**
+4. **Traffic Distribution**
+5. **Geographical Distribution**
+6. **Maintenance and Upgrades**
+7. **Disaster Recovery**
+8. **Security**
+9. **Resource Utilization**
+10. **Session Persistence (Sticky Sessions)**
+
+## Conclusion
+
+Load balancing in a web server cluster ensures high availability, scalability, and optimal performance for modern web applications. It distributes traffic intelligently, prevents bottlenecks, enhances reliability, and supports maintenance and security. As web traffic grows, load balancing becomes crucial for infrastructure resilience and business continuity.
+
+---
+
+**For more information, see the full project documentation.**
